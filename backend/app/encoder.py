@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+import os
 from typing import Protocol
 import numpy as np
 from PIL import Image
 import torch
+
+BACKEND_ROOT = Path(__file__).resolve().parents[1]
 
 
 def l2_normalize(vec: np.ndarray) -> np.ndarray:
@@ -54,6 +58,10 @@ class ClipEncoder:
     def _ensure_loaded(self) -> None:
         if self._model is not None:
             return
+        bundled_hf = BACKEND_ROOT / ".hf_cache"
+        if bundled_hf.exists():
+            os.environ.setdefault("HF_HOME", str(bundled_hf))
+            os.environ.setdefault("HF_HUB_CACHE", str(bundled_hf / "hub"))
         import open_clip
 
         model, _, preprocess = open_clip.create_model_and_transforms(

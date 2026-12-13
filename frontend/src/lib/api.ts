@@ -1,7 +1,8 @@
 import type { CatalogResponse, HealthResponse, SearchResponse } from "./types";
 
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:8000";
+export const API_BASE_URL = (
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000"
+).replace(/\/$/, "");
 
 export function resolveImageUrl(path: string): string {
   if (!path) return "";

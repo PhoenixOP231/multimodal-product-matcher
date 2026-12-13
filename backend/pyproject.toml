@@ -1,0 +1,34 @@
+[project]
+name = "multimodal-product-matcher-api"
+version = "1.0.0"
+description = "OpenCLIP ViT-B-32 + FAISS IndexFlatIP multimodal retrieval API"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi>=0.115.0,<1.0.0",
+  "uvicorn[standard]>=0.32.0,<1.0.0",
+  "python-multipart>=0.0.12",
+  "pydantic>=2.9.0,<3.0.0",
+  "pydantic-settings>=2.6.0,<3.0.0",
+  "numpy>=1.26.0,<3.0.0",
+  "pillow>=10.4.0",
+  "torch>=2.5.0",
+  "torchvision>=0.20.0",
+  "open-clip-torch>=2.26.0",
+  "faiss-cpu>=1.9.0",
+  "requests>=2.32.0",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[tool.vercel]
+entrypoint = "app.main:app"
+
+[tool.vercel.scripts]
+build = "python vercel_build.py"

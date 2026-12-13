@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_API_URL:
+      process.env.NEXT_PUBLIC_API_URL ??
+      (process.env.VERCEL ? "" : "http://localhost:8000"),
+  },
   images: {
     unoptimized: true,
     remotePatterns: [

@@ -6,14 +6,22 @@ from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+BACKEND_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _default_data_dir() -> Path:
+    vercel_data = BACKEND_ROOT / "vercel_data"
+    if (vercel_data / "index" / "products.faiss").exists():
+        return vercel_data
+    return REPO_ROOT / "data"
 
 
 class Settings(BaseSettings):
     """Application settings configurable via environment variables or .env."""
 
     model_config = SettingsConfigDict(
-        env_file=str(REPO_ROOT / "backend" / ".env"),
+        env_file=str(BACKEND_ROOT / ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
     )
@@ -23,7 +31,7 @@ class Settings(BaseSettings):
     openclip_pretrained: str = "laion2b_s34b_b79k"
     embedding_dim: int = 512
 
-    data_dir: Path = Field(default=REPO_ROOT / "data")
+    data_dir: Path = Field(default_factory=_default_data_dir)
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
 
     default_fusion_weight: float = 0.35

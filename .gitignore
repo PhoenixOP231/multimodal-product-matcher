@@ -32,6 +32,8 @@ npm-debug.log*
 data/images/
 data/index/
 data/catalog.json
+backend/vercel_data/
+backend/.hf_cache/
 *.faiss
 *.npy
 *.pt

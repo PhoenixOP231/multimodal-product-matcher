@@ -61,8 +61,13 @@ def create_app(
         allow_headers=["*"],
     )
 
-    cfg.images_dir.mkdir(parents=True, exist_ok=True)
-    application.mount("/images", StaticFiles(directory=str(cfg.images_dir)), name="images")
+    if not cfg.images_dir.exists():
+        try:
+            cfg.images_dir.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            pass
+    if cfg.images_dir.exists():
+        application.mount("/images", StaticFiles(directory=str(cfg.images_dir)), name="images")
 
     def _service(request: Request) -> SearchService:
         return request.app.state.search_service
