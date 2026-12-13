@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+venv/
+.venv/
+backend/venv/
+backend/.venv/
+env/
+
+# Environment
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# Node / Next.js
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+frontend/out/
+next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+
+# Generated Datasets, FAISS Indexes & Model Weights
+data/images/
+data/index/
+data/catalog.json
+*.faiss
+*.npy
+*.pt
+*.pth
+*.bin
+*.safetensors
+.cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
